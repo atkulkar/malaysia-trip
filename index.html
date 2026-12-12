@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malaysia trip route map</title>
+<meta name="claude:search" content="An animated route map of an eight-day trip around Peninsular Malaysia and Langkawi. Press play to watch each leg draw itself by car, train, ferry, cable car and plane, or jump to any day. A side panel lists each day's stops with times and notes. Similar to a travel journey animation or flight-path map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1418);--ink:light-dark(#10202a,#e8eef0);--mute:light-dark(#5a6a72,#9aaab2);--band:#0b3c5d;--red:#d6202f;--yel:#f5b400;--sea:light-dark(#a8d8ea,#0d2c3a);--land:light-dark(#d6e6b5,#2c4630);--nb:light-dark(#ecebdf,#262d2b);--line:light-dark(#e3e8ea,#22313a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Sora,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:22px 16px 20px}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,5vw,46px);font-weight:800}
+header p{margin:6px 0 0;color:#cfe0ea;font-size:15px}
+.facts{display:flex;gap:22px;flex-wrap:wrap}
+.facts div{font-size:13px;color:#cfe0ea}
+.facts b{display:block;font:800 26px/1 Unbounded,sans-serif;color:#fff}
+.facts b.y{color:var(--yel)}
+</style>
+<header><div class="in">
+ <div><h1>Malaysia, 23–30 Dec</h1><p>Kuala Lumpur → Cameron Highlands → Genting → Langkawi and back, from Mumbai</p></div>
+ <div class="facts"><div><b>8</b>days</div><div><b>17</b>stops</div><div><b class="y">2</b>ETS trains</div><div><b class="y">2</b>ferries</div></div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 360px}}
+.mapbox{position:relative;border-radius:14px;overflow:hidden;background:var(--sea);height:min(72vh,680px);min-height:380px}
+#map{width:100%;height:100%;display:block}
+.now{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.now span{background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;box-shadow:0 2px 8px #0003}
+.now .d{background:var(--red);color:#fff;font-weight:600}
+.key{position:absolute;left:12px;bottom:12px;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;display:flex;gap:4px 12px;flex-wrap:wrap;max-width:calc(100% - 24px);box-shadow:0 2px 8px #0003}
+.key i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.ctl button{min-height:44px;border:0;border-radius:10px;padding:0 16px;background:var(--line);color:var(--ink);font-weight:600}
+.ctl #play{background:var(--red);color:#fff;min-width:110px}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 4px}
+.days button{flex:none;scroll-snap-align:start;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:4px 12px;font-size:13px;line-height:1.2;text-align:left}
+.days button b{display:block;font-size:15px}
+.days button.on{border-color:var(--red);background:var(--red);color:#fff}
+</style>
+<main>
+<section>
+ <div class="mapbox">
+  <svg id="map" role="img" aria-label="Animated map of the route around Peninsular Malaysia and Langkawi"></svg>
+  <div class="now"><span class="d" id="nowDay">Day 1 · Wed 23 Dec</span><span id="nowLeg">Press play to start</span></div>
+  <div class="key">
+   <span><i style="border-color:var(--ink)"></i>Car / Grab</span>
+   <span><i style="border-color:var(--red);border-top-style:dashed"></i>Train</span>
+   <span><i style="border-color:var(--yel);border-top-style:dotted;border-top-width:4px"></i>Ferry / boat</span>
+   <span><i style="border-color:#ff7a00;border-top-style:dotted;border-top-width:4px"></i>Cable car</span>
+   <span><i style="border-color:#7a4fd0;border-top-style:dashed"></i>Flight</span>
+  </div>
+ </div>
+ <div class="ctl">
+  <button id="play">Play</button>
+  <button id="restart">Restart</button>
+  <button id="speed">Speed 1×</button>
+  <button id="all">Whole trip</button>
+ </div>
+ <div class="days" id="days"></div>
+</section>
+
+<style>
+aside{border:2px solid var(--line);border-radius:14px;padding:18px;align-self:start}
+aside h2{font-size:22px;margin-bottom:4px}
+aside .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{border-radius:10px;padding:10px 12px;background:var(--line);transition:background .3s,transform .3s}
+li.on{background:var(--red);color:#fff;transform:translateX(4px)}
+li.on .t,li.on .n{color:#fde3e5}
+li .t{font-size:13px;color:var(--mute);font-weight:600}
+li b{display:block;font-size:15px;line-height:1.3}
+li .n{font-size:14px;color:var(--mute);margin-top:3px}
+.tip{margin:14px 0 0;font-size:14px;padding:10px 12px;border-left:4px solid var(--yel);background:light-dark(#fff7dc,#2b2510)}
+</style>
+<aside aria-live="polite">
+ <h2 id="pDay">Day 1</h2>
+ <p class="sub" id="pSub">Wed 23 Dec</p>
+ <ol id="list"></ol>
+ <p class="tip" id="tip" hidden></p>
+</aside>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const X=lo=>(lo-99.3)*100, Y=la=>(6.95-la)*100;
+const poly=a=>'M'+a.map(([lo,la])=>X(lo).toFixed(1)+','+Y(la).toFixed(1)).join('L')+'Z';
+
+const pen=[[100.13,6.45],[100.2,6.7],[100.38,6.55],[100.65,6.45],[100.85,6.25],[101.05,5.95],[101.3,5.8],[101.6,5.88],[101.83,5.75],[102.08,6.2],[102.35,6.15],[102.6,5.85],[103,5.5],[103.4,4.9],[103.45,4.4],[103.35,3.95],[103.45,3.5],[103.6,2.95],[103.85,2.55],[104.15,2.1],[104.25,1.6],[104.1,1.4],[103.85,1.36],[103.5,1.3],[103.4,1.45],[102.9,1.85],[102.55,2.1],[102.15,2.25],[101.85,2.45],[101.45,2.8],[101.3,3.0],[101.3,3.25],[101.0,3.65],[100.75,3.9],[100.6,4.3],[100.6,4.75],[100.4,5.1],[100.35,5.5],[100.35,5.9],[100.2,6.25]];
+const thai=[[100.13,6.45],[100.2,6.7],[100.38,6.55],[100.65,6.45],[100.85,6.25],[101.05,5.95],[101.3,5.8],[101.6,5.88],[101.83,5.75],[102.08,6.2],[101.8,6.95],[101.3,7.0],[100.6,7.4],[99.9,7.4],[100.05,6.9]];
+const suma=[[98.5,3.6],[99.6,3.05],[100.0,2.75],[100.4,2.3],[100.9,2.1],[101.4,1.75],[102.0,1.5],[102.6,1.05],[103.0,0.6],[98.5,0.6]];
+const lgk=[[99.65,6.42],[99.75,6.46],[99.88,6.44],[99.93,6.38],[99.88,6.31],[99.84,6.29],[99.8,6.25],[99.72,6.27],[99.69,6.33],[99.64,6.37]];
+const pdb=[[99.76,6.24],[99.8,6.23],[99.815,6.19],[99.77,6.175],[99.75,6.21]];
+const png=[[100.18,5.47],[100.32,5.48],[100.33,5.3],[100.2,5.27]];
+const sgp=[[103.62,1.33],[103.95,1.4],[104.02,1.33],[103.7,1.24]];
+
+const S={
+ kul:[2.7456,101.7099,'KLIA T1'],pjh:[2.9367,101.6911,'Putrajaya hotel'],pjc:[2.9351,101.6897,'Putra Jetty'],
+ kls:[3.1342,101.6861,'KL Sentral'],mer:[3.1486,101.6938,'Merdeka Sq'],pet:[3.1579,101.7116,'Petronas Towers'],
+ cam:[4.4721,101.3801,'Cameron Highlands'],zoo:[3.2105,101.7592,'Zoo Negara'],sun:[3.0695,101.6068,'Sunway Lagoon'],
+ gen:[3.4236,101.7932,'Genting Highlands'],aru:[6.4328,100.2711,'Arau'],kpf:[6.3976,100.1297,'Kuala Perlis'],
+ kuh:[6.3049,99.8511,'Kuah Jetty'],cen:[6.2925,99.7285,'Pantai Cenang'],sky:[6.3712,99.6716,'SkyCab'],
+ pdb:[6.2121,99.7825,'Dayang Bunting'],klh:[2.7538,101.7036,'KLIA hotel']};
+const OFF={bom:[8.2,97.6]};
+const pt=k=>{const s=S[k]||OFF[k];return[X(s[1]),Y(s[0])]};
+
+const DAYS=[
+ ['Day 1','Wed 23 Dec'],['Day 2','Thu 24 Dec'],['Day 3','Fri 25 Dec'],['Day 4','Sat 26 Dec'],
+ ['Day 5','Sun 27 Dec'],['Day 6','Mon 28 Dec'],['Day 7','Tue 29 Dec'],['Day 8','Wed 30 Dec']];
+
+// [day, title, time, notes]
+const ROWS=[
+ [1,'Arrive KUL Terminal 1 (MH 175)','9:00 PM','Clear immigration and take a Grab to the Putrajaya hotel.'],
+ [1,'Stay: Putrajaya / Cyberjaya hotel','10:15 PM · night 1','20-minute drive from KUL T1; close to Putrajaya Lake for the morning cruise.'],
+ [2,'Putrajaya tour & traditional boat cruise','9:00 – 11:30 AM','Perahu Dondang Sayang boat cruise and Putra Mosque views.'],
+ [2,'Stay: KL Sentral base hotel','12:30 PM · nights 2 & 3','Main KL base for Dec 24 and 25; direct rail and luggage lockers.'],
+ [2,'Merdeka Square & KL Tower','2:00 – 5:30 PM','Sultan Abdul Samad Building, River of Life and KL Tower.'],
+ [2,'Petronas Twin Towers & Bukit Bintang','6:00 – 9:30 PM','Skyline photos, Lake Symphony fountain show and dinner on Jalan Alor.'],
+ [3,'Cameron Highlands full-day tour','7:00 AM – 7:30 PM','Round trip from KL Sentral: BOH tea plantation, Mossy Forest and farms.'],
+ [4,'Zoo Negara','9:00 – 11:15 AM','Check out and store bags at KL Sentral first; Giant Panda Conservation Centre.'],
+ [4,'Sunway Lagoon theme park','12:15 – 4:30 PM','Afternoon theme park and water attractions.'],
+ [4,'Genting Highlands & Awana SkyWay','5:30 – 8:30 PM','Gondola ride and SkyAvenue; leave by 8:30 PM for KL Sentral.'],
+ [4,'Overnight ETS train to Arau','10:50 PM – 3:53 AM','Train EP9238 Platinum; collect bags from lockers and reach the gate by 10:30 PM.'],
+ [5,'Arau railway station','3:53 – 4:30 AM','20–25 minute Grab to Kuala Perlis ferry terminal.'],
+ [5,'Ferry: Kuala Perlis to Langkawi','7:30 – 8:45 AM','Earliest morning ferry, about 1 hr 15 min, to Kuah Jetty.'],
+ [5,'Kuah Jetty, Langkawi','8:45 AM','Eagle Square photo stop before heading to Pantai Cenang.'],
+ [5,'Stay: Pantai Cenang','10:00 AM · nights 5 & 6','Langkawi base for Dec 27 and 28; beach, dining and water sports.'],
+ [6,'Langkawi SkyCab & Sky Bridge','9:00 AM – 12:30 PM','Oriental Village cable car and the curved suspension bridge.'],
+ [6,'Island hopping (Pregnant Maiden Lake)','2:00 – 5:30 PM','Pulau Dayang Bunting, eagle feeding and Pulau Beras Basah.'],
+ [7,'Ferry & ETS train back to KL Sentral','1:30 PM ferry · 5:18 PM train','Kuah to Kuala Perlis, Grab to Arau, train EP9233 arrives KL Sentral 10:25 PM.'],
+ [7,'Stay: KUL airport T1 hotel','11:15 PM · night 7','28-minute KLIA Ekspres from KL Sentral at 10:30 PM.'],
+ [8,'Depart KUL T1 to Mumbai (MH 174)','9:05 AM','Check in by 6:05 AM; lands in Mumbai at 11:55 AM.']];
+
+const TIPS={4:'Busiest day: Zoo (northeast KL) → Sunway (southwest) → Genting (north) → back to KL Sentral for a 10:50 PM train.',5:'About 3 hours between the 3:53 AM arrival in Arau and the 7:30 AM ferry.'};
+
+// legs: day, from, to, mode, label, row index (shown on arrival), via points [lat,lon]
+const L=[
+ [1,'bom','kul','plane','MH 175 from Mumbai',0],
+ [1,'kul','pjh','car','Grab to Putrajaya',1],
+ [2,'pjh','pjc','walk','To Putra Jetty',2],
+ [2,'pjc','kls','car','To KL Sentral',3],
+ [2,'kls','mer','car','To Merdeka Square',4],
+ [2,'mer','pet','car','To KLCC',5],
+ [2,'pet','kls','car','Back to the hotel',-1],
+ [3,'kls','cam','car','Tour to Cameron Highlands',6,[[3.7,101.45],[4.2,101.26]]],
+ [3,'cam','kls','car','Back to KL Sentral',-1,[[4.2,101.26],[3.7,101.45]]],
+ [4,'kls','zoo','car','To Zoo Negara',7],
+ [4,'zoo','sun','car','To Sunway Lagoon',8],
+ [4,'sun','gen','car','Up to Genting',9,[[3.2,101.72]]],
+ [4,'gen','kls','car','Back for the night train',10],
+ [4,'kls','aru','train','ETS EP9238, overnight',11,[[4.6,101.08],[5.39,100.4],[6.0,100.38]]],
+ [5,'aru','kpf','car','Grab to the jetty',12],
+ [5,'kpf','kuh','ferry','Ferry to Langkawi',13],
+ [5,'kuh','cen','car','To Pantai Cenang',14],
+ [6,'cen','sky','cable','SkyCab & Sky Bridge',15],
+ [6,'sky','cen','car','Back to Cenang',-1],
+ [6,'cen','pdb','ferry','Island hopping',16],
+ [6,'pdb','cen','ferry','Back to Cenang',-1],
+ [7,'cen','kuh','car','To Kuah Jetty',-1],
+ [7,'kuh','kpf','ferry','1:30 PM ferry',-1],
+ [7,'kpf','aru','car','Grab to Arau',-1],
+ [7,'aru','kls','train','ETS EP9233 to KL',17,[[6.0,100.38],[5.39,100.4],[4.6,101.08]]],
+ [7,'kls','klh','train','KLIA Ekspres',18],
+ [8,'klh','kul','walk','To Terminal 1',-1],
+ [8,'kul','bom','plane','MH 174 to Mumbai',19]
+].map(([day,f,t,mode,label,row,via])=>({day,f,t,mode,label,row,via:(via||[]).map(([la,lo])=>[X(lo),Y(la)])}));
+
+const STY={car:['var(--ink)',2.5,''],walk:['var(--mute)',2,'2 4'],train:['#d6202f',3.5,'8 5'],ferry:['#f5b400',3.5,'1 6'],cable:['#ff7a00',4,'1 5'],plane:['#7a4fd0',2.5,'10 6']};
+const MODE={car:'Car',walk:'Walk',train:'Train',ferry:'Boat',cable:'Cable car',plane:'Flight'};
+
+const svg=document.getElementById('map');
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+
+el('rect',{x:-2000,y:-2000,width:5000,height:5000,fill:'var(--sea)'});
+[[thai,'var(--nb)'],[suma,'var(--nb)'],[sgp,'var(--nb)'],[pen,'var(--land)'],[lgk,'var(--land)'],[pdb,'var(--land)'],[png,'var(--land)']]
+ .forEach(([a,f])=>el('path',{d:poly(a),fill:f,stroke:'light-dark(#8fb47a,#3d6043)','stroke-width':1,'vector-effect':'non-scaling-stroke'}));
+
+const REG=[['Thailand',6.75,101.35],['Sumatra',1.6,100.0],['Strait of Malacca',3.2,100.35],['South China Sea',5.15,103.55],['Peninsular Malaysia',4.2,102.4],['Langkawi',6.56,99.6],['Singapore',1.1,103.85]];
+const gReg=el('g',{});
+const regT=REG.map(([n,la,lo])=>{const t=el('text',{x:X(lo),y:Y(la),'text-anchor':'middle',fill:'var(--mute)','font-style':n.includes('S')&&!n.includes('Sing')?'italic':'normal'},gReg);t.textContent=n;return t});
+
+const gLegs=el('g',{}), gStops=el('g',{}), gVeh=el('g',{});
+
+// sample each leg
+const N=80;
+L.forEach(l=>{
+ const a=pt(l.f),b=pt(l.t);let d;
+ if(l.mode==='plane'){const cx=(a[0]+b[0])/2+(b[1]-a[1])*0.25,cy=(a[1]+b[1])/2-(b[0]-a[0])*0.25;d=`M${a}Q${cx},${cy} ${b}`}
+ else d='M'+[a,...l.via,b].join('L');
+ const tmp=el('path',{d,fill:'none'});const len=tmp.getTotalLength();
+ l.pts=[];for(let i=0;i<N;i++){const p=tmp.getPointAtLength(len*i/(N-1));l.pts.push([p.x,p.y])}
+ tmp.remove();
+ const [c,w,da]=STY[l.mode];
+ l.el=el('path',{fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':da,'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'},gLegs);
+ const xs=[a[0],b[0],...l.via.map(v=>v[0])],ys=[a[1],b[1],...l.via.map(v=>v[1])];
+ l.box=l.mode==='plane'?null:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];
+ l.dur=l.mode==='train'?3400:l.mode==='plane'?2600:1500;
+});
+
+const stopDay={};L.forEach(l=>{(stopDay[l.f]=stopDay[l.f]||new Set).add(l.day);(stopDay[l.t]=stopDay[l.t]||new Set).add(l.day)});
+const SE={};
+for(const k in S){
+ const [x,y]=pt(k);
+ const g=el('g',{},gStops);
+ const c=el('circle',{cx:x,cy:y,fill:'var(--bg)',stroke:'#d6202f','stroke-width':2.5,'vector-effect':'non-scaling-stroke'},g);
+ const t=el('text',{x,y,fill:'var(--ink)','font-weight':600,'paint-order':'stroke',stroke:'var(--bg)','stroke-width':3,'stroke-linejoin':'round'},g);
+ t.textContent=S[k][2];
+ SE[k]={c,t,x,y,seen:false};
+}
+const veh=el('circle',{fill:'#d6202f',stroke:'#fff','stroke-width':3,'vector-effect':'non-scaling-stroke',opacity:0},gVeh);
+const vehT=el('text',{fill:'#fff','font-weight':600,'paint-order':'stroke',stroke:'#d6202f','stroke-width':5,'stroke-linejoin':'round',opacity:0},gVeh);
+
+// camera
+const FULL=[X(99.5),Y(6.6),X(104.3),Y(1.2)];
+let vb=[0,0,500,580];
+function fit(b,min){
+ const W=svg.clientWidth||600,H=svg.clientHeight||500,asp=W/H;
+ let w=Math.max((b[2]-b[0])*1.5,min),h=Math.max((b[3]-b[1])*1.5,min);
+ if(w/h<asp)w=h*asp;else h=w/asp;
+ const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;return[cx-w/2,cy-h/2,w,h];
+}
+const fullView=()=>{const v=fit(FULL,0),f=1.2/1.5,cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;return[cx-v[2]*f/2,cy-v[3]*f*0.55,v[2]*f,v[3]*f]};
+function setVB(v){vb=v;svg.setAttribute('viewBox',v.join(' '));scale()}
+let curDay=1;
+function scale(){
+ const k=vb[2]/(svg.clientWidth||600);
+ regT.forEach(t=>t.setAttribute('font-size',13*k));
+ gReg.style.opacity=vb[2]>170?1:0;
+ L.forEach(l=>l.el.style.opacity=l.day===curDay||phase==='idle'?1:.3);
+ for(const s in SE){const o=SE[s],show=stopDay[s]&&stopDay[s].has(curDay)&&vb[2]<200;
+  o.c.setAttribute('r',(o.on?8:5)*k);
+  o.c.setAttribute('fill',o.seen?'#d6202f':'var(--bg)');
+  o.t.setAttribute('font-size',12*k);o.t.setAttribute('x',o.x+10*k);o.t.setAttribute('y',o.y+4*k);
+  o.t.setAttribute('stroke-width',3*k);o.t.style.display=show||o.on?'':'none'}
+ veh.setAttribute('r',7*k);vehT.setAttribute('font-size',12*k);vehT.setAttribute('stroke-width',5*k);
+}
+
+// drawing
+function prog(l,p){
+ if(p<=0){l.el.setAttribute('d','');return null}
+ const f=p*(N-1),n=Math.floor(f),r=f-n,P=l.pts.slice(0,n+1);
+ if(n<N-1){const a=l.pts[n],b=l.pts[n+1];P.push([a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r])}
+ l.el.setAttribute('d','M'+P.map(q=>q[0].toFixed(2)+','+q[1].toFixed(2)).join('L'));
+ return P[P.length-1];
+}
+
+// panel
+const $=id=>document.getElementById(id);
+const daysEl=$('days');
+daysEl.innerHTML=DAYS.map((d,i)=>`<button data-d="${i+1}"><b>${d[0]}</b>${d[1]}</button>`).join('');
+function showDay(d){
+ curDay=d;
+ $('nowDay').textContent=DAYS[d-1][0]+' · '+DAYS[d-1][1];
+ $('pDay').textContent=DAYS[d-1][0];$('pSub').textContent=DAYS[d-1][1];
+ const list=$('list');list.textContent='';
+ ROWS.forEach((r,i)=>{if(r[0]!==d)return;const li=document.createElement('li');li.dataset.i=i;
+  const t=document.createElement('div');t.className='t';t.textContent=r[2];
+  const b=document.createElement('b');b.textContent=r[1];
+  const n=document.createElement('div');n.className='n';n.textContent=r[3];
+  li.append(t,b,n);list.append(li)});
+ const tip=$('tip');tip.hidden=!TIPS[d];tip.textContent=TIPS[d]||'';
+ daysEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
+ const on=daysEl.querySelector('.on');on&&on.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+}
+function hiRow(i){document.querySelectorAll('#list li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i))}
+
+// engine
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,t=0,phase='idle',playing=false,speed=1,camFrom=vb,camTo=vb,last=0,active=null;
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+function startLeg(j){
+ i=j;t=0;phase='draw';const l=L[i];
+ if(l.day!==curDay)showDay(l.day);
+ camFrom=vb.slice();camTo=l.box?fit(l.box,l.mode==='train'?0:40):fullView();
+ $('nowLeg').textContent=MODE[l.mode]+' · '+l.label;
+ for(const s in SE)SE[s].on=false;
+}
+function finishLeg(l){
+ prog(l,1);SE[l.t]&&(SE[l.t].seen=true,SE[l.t].on=true);SE[l.f]&&(SE[l.f].seen=true);
+ if(l.row>=0)hiRow(l.row);
+}
+function tick(now){
+ const dt=Math.min(64,now-(last||now))*speed;last=now;
+ if(playing&&phase!=='idle'){
+  const l=L[i];
+  if(phase==='draw'){
+   t+=dt/(RM?1:l.dur);const p=Math.min(1,t),e=ease(p),c=ease(Math.min(1,p*1.8));
+   setVB(camFrom.map((v,k)=>v+(camTo[k]-v)*c));
+   const q=prog(l,e);
+   if(q){veh.setAttribute('cx',q[0]);veh.setAttribute('cy',q[1]);veh.setAttribute('opacity',1);
+    const k=vb[2]/(svg.clientWidth||600);vehT.setAttribute('x',q[0]+11*k);vehT.setAttribute('y',q[1]-9*k);vehT.textContent=MODE[l.mode];vehT.setAttribute('opacity',1)}
+   if(p>=1){finishLeg(l);phase='hold';t=0;scale()}
+  }else if(phase==='hold'){
+   t+=dt/(RM?1:(l.row>=0?1300:300));
+   if(t>=1){if(i+1<L.length)startLeg(i+1);else end()}
+  }
+ }
+ requestAnimationFrame(tick);
+}
+function end(){phase='idle';playing=false;$('play').textContent='Replay';veh.setAttribute('opacity',0);vehT.setAttribute('opacity',0);$('nowLeg').textContent='Trip complete · back to Mumbai';
+ if(RM)setVB(fullView());else{camFrom=vb.slice();camTo=fullView();let s=0;const go=()=>{s+=.03;setVB(camFrom.map((v,k)=>v+(camTo[k]-v)*ease(Math.min(1,s))));if(s<1)requestAnimationFrame(go)};go()}}
+function jump(j){
+ for(const s in SE){SE[s].seen=false;SE[s].on=false}
+ L.forEach((l,k)=>{if(k<j){prog(l,1);SE[l.f]&&(SE[l.f].seen=true);SE[l.t]&&(SE[l.t].seen=true)}else prog(l,0)});
+ startLeg(j);showDay(L[j].day);hiRow(-1);playing=true;$('play').textContent='Pause';scale();
+}
+$('play').onclick=()=>{
+ if(phase==='idle'){jump(0);return}
+ playing=!playing;$('play').textContent=playing?'Pause':'Play';
+};
+$('restart').onclick=()=>jump(0);
+$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='Speed '+speed+'×'};
+$('all').onclick=()=>{playing=false;$('play').textContent=phase==='idle'?'Play':'Play';
+ L.forEach(l=>prog(l,1));for(const s in SE){SE[s].seen=true;SE[s].on=false}
+ phase='idle';veh.setAttribute('opacity',0);vehT.setAttribute('opacity',0);
+ $('nowLeg').textContent='Whole trip';setVB(fullView());};
+daysEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;jump(L.findIndex(l=>l.day===d))};
+addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body){e.preventDefault();$('play').click()}});
+const ro=new ResizeObserver(()=>{if(phase==='idle'&&!playing)setVB(fullView());else scale()});ro.observe(svg);
+
+showDay(1);setVB(fullView());requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
