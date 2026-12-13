@@ -41,7 +41,9 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:16px;grid-templa
 #map{width:100%;height:100%;display:block}
 .zb{position:absolute;right:12px;top:12px;display:grid;gap:6px}
 .zb button{width:44px;height:44px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font-size:22px;font-weight:600;box-shadow:0 2px 8px #0003}
-#map{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#map:active{cursor:grabbing}
+#map{touch-action:auto;cursor:default;user-select:none;-webkit-user-select:none}#map.live{touch-action:none;cursor:grab}#map.live:active{cursor:grabbing}
+.ctl .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;background:var(--line);font-weight:600;cursor:pointer}
+.ctl .chk input{width:18px;height:18px;accent-color:var(--red);margin:0}
 .now{position:absolute;left:12px;top:12px;right:64px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 .now span{background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;box-shadow:0 2px 8px #0003}
 .now .d{background:var(--red);color:#fff;font-weight:600}
@@ -82,6 +84,7 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:16px;grid-templa
   <button id="speed">Speed 1×</button>
   <button id="all">Whole trip</button>
   <button id="follow">Auto camera: on</button>
+  <label class="chk"><input type="checkbox" id="live"> Drag &amp; zoom map</label>
  </div>
  <div class="dist" id="dist" aria-live="off"></div>
  <div class="days" id="days"></div>
@@ -540,15 +543,16 @@ daysEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.da
 addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body){e.preventDefault();$('play').click()}});
 const ro=new ResizeObserver(()=>{if(phase==='idle'&&!playing&&!userMoved)setVB(fullView());else{const W=svg.clientWidth||600,H=svg.clientHeight||500,cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2,w=vb[2],h=w*H/W;setVB([cx-w/2,cy-h/2,w,h])}});ro.observe(svg);
 
-// zoom & pan: wheel, drag, pinch, double-click, +/- buttons
-let userMoved=false;
+// zoom & pan: +/- buttons always; wheel, drag, pinch and double-click only when 'Drag & zoom map' is ticked, so the page scrolls normally
+let userMoved=false,live=false;
+$('live').onchange=e=>{live=e.target.checked;svg.classList.toggle('live',live);ptrs.clear();pinch=0};
 function userMove(){userMoved=true;if(follow&&phase!=='idle'){follow=false;$('follow').textContent='Auto camera: off'}}
 function toU(x,y){const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM().inverse())}
 function zoomAt(f,cx,cy){const w=Math.min(900,Math.max(3,vb[2]*f));f=w/vb[2];setVB([cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,vb[2]*f,vb[3]*f])}
-svg.addEventListener('wheel',e=>{e.preventDefault();userMove();const u=toU(e.clientX,e.clientY);zoomAt(Math.exp(e.deltaY*0.0016),u.x,u.y)},{passive:false});
-svg.addEventListener('dblclick',e=>{userMove();const u=toU(e.clientX,e.clientY);zoomAt(.5,u.x,u.y)});
+svg.addEventListener('wheel',e=>{if(!live)return;e.preventDefault();userMove();const u=toU(e.clientX,e.clientY);zoomAt(Math.exp(e.deltaY*0.0016),u.x,u.y)},{passive:false});
+svg.addEventListener('dblclick',e=>{if(!live)return;userMove();const u=toU(e.clientX,e.clientY);zoomAt(.5,u.x,u.y)});
 const ptrs=new Map();let pinch=0,dragged=0;
-svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);dragged=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+svg.addEventListener('pointerdown',e=>{if(!live)return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);dragged=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId),n=[e.clientX,e.clientY];
  if(ptrs.size===1){const dx=n[0]-o[0],dy=n[1]-o[1];if(!dragged&&Math.hypot(dx,dy)<4)return;if(!dragged){dragged=1;try{svg.setPointerCapture(e.pointerId)}catch(_){}}
   userMove();const k=1/svg.getScreenCTM().a;setVB([vb[0]-dx*k,vb[1]-dy*k,vb[2],vb[3]]);ptrs.set(e.pointerId,n)}
