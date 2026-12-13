@@ -534,7 +534,8 @@ $('play').onclick=()=>{
  playing=!playing;$('play').textContent=playing?'Pause':'Play';
 };
 $('restart').onclick=()=>{userMoved=false;jump(first(scope))};
-$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='Speed '+speed+'×'};
+const SPEEDS=[0.25,0.5,1,2,4];
+$('speed').onclick=()=>{speed=SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length];$('speed').textContent='Speed '+(speed===0.25?'¼':speed===0.5?'½':speed)+'×'};
 $('all').onclick=()=>{userMoved=false;setScope('all');playing=false;$('play').textContent='Play trip';
  L.forEach(l=>prog(l,1));for(const s in SE){SE[s].seen=true;SE[s].on=false}
  phase='idle';veh.setAttribute('opacity',0);vehT.setAttribute('opacity',0);
