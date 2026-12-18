@@ -84,6 +84,7 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;gap:16px;grid-templa
   <button id="speed">Speed 1×</button>
   <button id="all">Whole trip</button>
   <button id="follow">Auto camera: on</button>
+  <button id="music" aria-label="Music on or off">Music: on</button>
   <label class="chk"><input type="checkbox" id="live"> Drag &amp; zoom map</label>
  </div>
  <div class="dist" id="dist" aria-live="off"></div>
@@ -213,7 +214,8 @@ li .pb{margin-top:8px;border:0;border-radius:8px;min-height:36px;padding:0 12px;
   <div><b>Zoo Negara</b><p>Lowest value for the time on a packed Saturday.</p><span class="tag">Was: Day 4 morning</span></div>
   <div><b>Cameron Highlands</b><p>Tea estates and Mossy Forest, but a 7–8 hour round trip right after the late arrival, in holiday traffic.</p><span class="tag">Was: Day 2</span></div>
   <div><b>Island hopping (Pregnant Maiden Lake)</b><p>Popular shared boats; Kilim mangroves chosen instead.</p><span class="tag">Swap in: Day 6 afternoon instead of Kilim</span></div>
-  <div><b>Fraser&rsquo;s Hill</b><p>Quieter, wilder highland 2 hours from KL; the shorter way to get highland scenery back.</p><span class="tag">Swap in: Day 2 instead of FRIM and Sunway</span></div>
+  <div><b>FRIM Forest Skywalk</b><p>Rainforest canopy walkway in Kepong; too similar to the KL Forest Eco Park canopy walk on Day 3.</p><span class="tag">Was: Day 2 morning</span></div>
+  <div><b>Fraser&rsquo;s Hill</b><p>Quieter, wilder highland 2 hours from KL; the shorter way to get highland scenery back.</p><span class="tag">Swap in: Day 2 instead of Aquaria and Sunway</span></div>
   <div><b>Merdeka Square &amp; KL Tower</b><p>Older city sights; Merdeka 118 now gives the bigger skyline view.</p><span class="tag">Optional: Day 3, near Merdeka 118</span></div>
   <div><b>Jalan Alor food street</b><p>Busy tourist street; eat in KLCC or Bukit Bintang malls instead.</p><span class="tag">Optional: Day 3 dinner</span></div>
   <div><b>Batu Caves</b><p>Crowded temple site.</p><span class="tag">Not planned</span></div>
@@ -241,7 +243,7 @@ const S={
  sak:[3.1452,101.7012,'Sakura Elite'],myh:[3.1322,101.6853,'My Hotel @ Sentral'],
  sun:[3.0695,101.6068,'Sunway Lagoon'],pav:[3.1490,101.7134,'Pavilion KL'],
  m118:[3.1418,101.7007,'Merdeka 118'],eco:[3.1508,101.7008,'KL Forest Eco Park'],pet:[3.1579,101.7116,'Petronas Towers'],
- frim:[3.2367,101.6340,'FRIM Skywalk'],awa:[3.3965,101.7855,'Awana SkyWay'],gen:[3.4236,101.7932,'Genting Highlands'],
+ aqu:[3.1530,101.7130,'Aquaria KLCC'],awa:[3.3965,101.7855,'Awana SkyWay'],gen:[3.4236,101.7932,'Genting Highlands'],
  aru:[6.4328,100.2711,'Arau'],kpf:[6.3976,100.1297,'Kuala Perlis'],kuh:[6.3049,99.8511,'Kuah Jetty'],cen:[6.2925,99.7285,'Sandy Beach Resort'],
  sky:[6.3712,99.6716,'SkyCab'],skt:[6.3865,99.6630,'SkyCab summit'],kil:[6.4085,99.8600,'Kilim Geoforest'],trh:[6.4580,99.8220,'Tanjung Rhu'],
  klh:[2.7538,101.7036,'KLIA hotel']};
@@ -255,9 +257,9 @@ const DAYS=[
 // [day, title, time, notes]
 const ROWS=[
  [1,'Arrive KUL Terminal 1 (MH 175)','9:00 PM','9:00 PM · Land at Terminal 1, clear immigration and collect bags.\nAbout 9:45 PM · KLIA Ekspres to KL Sentral (28 min, every 15–20 min; buy at the counter or tap a contactless card).\nAbout 10:20 PM · 6-seater taxi with the bags from KL Sentral to Sakura Elite, about 15 min.\nBackup · A taxi straight from the airport pickup point, about 1 hr. The MRT is awkward this late with luggage.'],
- [1,'Stay: Sakura Elite, Jalan Pudu','About 11:00 PM · nights 1 & 2','About 10:45 PM · Check in: Family Room with window for 3, near Bukit Bintang.\nBooking · Pay by 17 Dec; free cancellation until 20 Dec.'],
- [2,'FRIM Forest Skywalk, Kepong','10:00 AM – 12:30 PM','9:30 AM · Taxi from the hotel, about 30 min (no easy rail link).\n10:00 AM · 250 m walkway above the rainforest. Closed on Fridays.\n12:30 PM · Head to Sunway.'],
- [2,'Sunway Lagoon','1:30 – 6:00 PM','12:30 PM · Taxi from FRIM, about 40 min.\n1:30 PM · Water park and rides (open 10 AM–6 PM); a weekday is calmer than the weekend. Bring swimwear and a change of clothes.\n5:30 PM · Change and get ready to leave.'],
+ [1,'Stay: Sakura Elite, Jalan Pudu','About 11:00 PM · nights 1 & 2','About 10:45 PM · Check in: Family Room with window for 3, near Bukit Bintang.\nBooking · Booked and confirmed.'],
+ [2,'Aquaria KLCC','10:00 AM – 12:00 PM','9:45 AM · Taxi from the hotel, about 10 min.\n10:00 AM · Arrive at opening, before the crowds: underwater tunnel with sharks and rays, touch pool and feeding shows; allow about 2 hours. Tickets: you have 3 free flexible-date tickets.\n12:00 PM · Head to Sunway.'],
+ [2,'Sunway Lagoon','1:00 – 6:00 PM','12:15 PM · Taxi from Aquaria, about 40 min.\n1:00 PM · Water park and rides (open 10 AM–6 PM); a weekday is calmer than the weekend. Bring swimwear and a change of clothes.\n5:30 PM · Change and get ready to leave.'],
  [2,'Pavilion KL on Christmas Eve','7:00 – 9:30 PM','6:00 PM · Train to Bukit Bintang, about 1 hr, beating Christmas Eve traffic: BRT Sunway Line from Sunway Lagoon station to Setia Jaya, KTM to KL Sentral, then MRT Kajang Line to Bukit Bintang.\nOr · A taxi, only if you leave Sunway well before 5 PM.\n7:00 PM · Christmas decorations, dinner and a walk along Bukit Bintang.\n9:30 PM · Walk back to Sakura Elite (or MRT one stop to Merdeka).'],
  [3,'KL Forest Eco Park canopy walk','8:00 – 9:30 AM','7:45 AM · Check out of Sakura Elite and leave the bags with the hotel until about 2 PM.\n8:00 AM · Taxi, about 10 min. Rainforest canopy walkway in the middle of the city, beside KL Tower; cool and quiet before 10 AM.\n9:30 AM · Walk 15–20 min to KLCC, or a short taxi ride.'],
  [3,'Petronas Twin Towers & KLCC Park','10:00 AM – 1:30 PM','10:00 AM · KLCC Park.\n10:30 AM · Skybridge (41st floor) and observation deck (86th); book a timed slot around 10:30, at least a day ahead.\n12:30 PM · Lunch at Suria KLCC, in the towers.'],
@@ -284,7 +286,7 @@ const RAIL=[[3.1395,101.6935],[3.1700,101.6890],[3.2087,101.6286],[3.2063,101.58
 const ERL=[[3.1200,101.6950],[3.0760,101.7110],[3.0000,101.6950],[2.9320,101.6720],[2.8200,101.7300],[2.7800,101.7200]];
 const SEA1=[[6.3900,100.1000],[6.3600,100.0000],[6.3300,99.9200],[6.3060,99.8700]];
 const SEA2=[[6.2700,99.7250],[6.2350,99.7500]];
-const FRIMR=[[3.1700,101.6890],[3.2000,101.6600]];
+
 const SUNR=[[3.2000,101.6200],[3.1200,101.6100]];
 const PAVR=[[3.1000,101.6600],[3.1350,101.7000]];
 // metro waypoints: BRT Sunway Line + KTM + MRT; MRT KL Sentral-Merdeka; LRT KLCC-KL Sentral
@@ -300,8 +302,8 @@ const L=[
  [1,'bom','kul','plane','MH 175 from Mumbai',0],
  [1,'kul','kls','train','KLIA Ekspres to KL Sentral',-1,rev(ERL)],
  [1,'kls','sak','car','Taxi to Sakura Elite',1],
- [2,'sak','frim','car','Taxi to FRIM, Kepong',2,FRIMR],
- [2,'frim','sun','car','Taxi to Sunway Lagoon',3,SUNR],
+ [2,'sak','aqu','car','Taxi to Aquaria KLCC',2],
+ [2,'aqu','sun','car','Taxi to Sunway Lagoon',3,rev(PAVR)],
  [2,'sun','pav','metro','BRT, KTM & MRT to Bukit Bintang',4,SPM],
  [2,'pav','sak','walk','Walk back to Sakura Elite',-1],
  [3,'sak','eco','car','Taxi to KL Forest Eco Park',5],
@@ -420,7 +422,7 @@ function notes(tag,txt){const e=document.createElement(tag);e.className='n';txt.
 const $=id=>document.getElementById(id);
 const daysEl=$('days');
 daysEl.innerHTML=DAYS.map((d,i)=>`<button data-d="${i+1}"><b>${d[0]}</b>${d[1]}</button>`).join('');
-const TRANS=[[1, "9:00 PM", "Mumbai → KUL Terminal 1", "plane", "MH 175", "B", "Nothing to do"], [1, "≈ 9:45 PM", "KUL T1 → KL Sentral", "train", "KLIA Ekspres, 28 min, every 15–20 min", "D", "Buy at the counter or tap a contactless card"], [1, "≈ 10:20 PM", "KL Sentral → Sakura Elite", "car", "6-seater taxi with the bags, about 15 min", "D", "Book in the Grab app on the night"], [1, "≈ 10:45 PM", "Sakura Elite · nights 23 & 24", "stay", "Family Room with window for 3", "A", "Pay by 17 Dec (free cancellation until 20 Dec)"], [2, "9:30 AM", "Sakura Elite → FRIM", "car", "About 30 min; no easy rail link", "D", "Grab app"], [2, "10:00 AM", "FRIM Forest Skywalk", "act", "Closed on Fridays", "D", "Tickets at the entrance"], [2, "12:30 PM", "FRIM → Sunway Lagoon", "car", "About 40 min", "D", "Grab app"], [2, "1:30 PM", "Sunway Lagoon", "act", "Water park and rides, 10 AM–6 PM", "T", "Buy dated tickets online"], [2, "6:00 PM", "Sunway Lagoon → Bukit Bintang (Pavilion)", "metro", "BRT Sunway Line to Setia Jaya → KTM to KL Sentral → MRT Kajang Line to Bukit Bintang; about 1 hr", "D", "Tap a contactless card"], [2, "7:00 PM", "Pavilion KL on Christmas Eve", "act", "Decorations, dinner, Bukit Bintang", "D", "No booking needed"], [2, "9:30 PM", "Pavilion → Sakura Elite", "walk", "Or MRT one stop, Bukit Bintang → Merdeka", "D", "No booking needed"], [3, "7:45 AM", "Sakura Elite: bag storage", "stay", "Check out; leave the bags until about 2 PM", "A", "Ask the hotel to hold the bags"], [3, "8:00 AM", "Sakura Elite → KL Forest Eco Park", "car", "About 10 min", "D", "Grab app"], [3, "8:00 AM", "KL Forest Eco Park canopy walk", "act", "Cool and quiet before 10 AM", "D", "Pay at the entrance"], [3, "9:30 AM", "Eco Park → KLCC", "walk", "15–20 min, or a short taxi ride", "D", "No booking needed"], [3, "10:00 AM", "KLCC Park", "act", "", "D", "No booking needed"], [3, "10:30 AM", "Petronas Skybridge & observation deck", "act", "Then lunch at Suria KLCC", "T", "Timed slot around 10:30 AM, at least a day ahead"], [3, "1:30 PM", "KLCC → Sakura Elite → My Hotel @ Sentral", "car", "Collect the bags on the way; 6-seater", "D", "Grab app"], [3, "≈ 2:30 PM", "My Hotel @ Sentral · night 25", "stay", "Check-in from 3 PM; rest", "A", "Confirm a third bed; ask for early check-in; pay by 19 Dec (free cancellation until 22 Dec)"], [3, "5:00 PM", "KL Sentral → Merdeka 118", "metro", "MRT Kajang Line from Muzium Negara, 2 stops; links into the 118 Mall", "D", "Tap a contactless card"], [3, "5:30 PM", "The View at 118", "act", "Daylight, sunset at about 7:15 PM, then the skyline lights", "T", "Timed 5:30 PM slot online; sunset slots sell out first"], [3, "8:00 PM", "Merdeka → KL Sentral", "metro", "After dinner; walk to the hotel", "D", "Tap a contactless card"], [4, "7:30 AM", "KL Sentral → Awana Bus Terminal", "bus", "Express coach, 1.5–2 hr (or taxi)", "T", "Book seats online ahead"], [4, "9:30 AM", "Awana → SkyWorlds", "cable", "Awana SkyWay", "D", "Buy at the station (or in a combo ticket)"], [4, "10:00 AM", "Genting SkyWorlds", "act", "Theme park, 10 AM–6 PM; use the app for virtual queues", "T", "Online, at least a day ahead"], [4, "6:00 PM", "SkyWorlds → Awana", "cable", "Awana SkyWay down", "D", "Same as above"], [4, "≈ 6:30 PM", "Awana → KL Sentral", "bus", "Return coach", "T", "Book seats online ahead"], [4, "9:30 PM", "My Hotel @ Sentral → KL Sentral", "walk", "Collect bags first; at the gate by 10:30 PM", "D", "No booking needed"], [4, "10:50 PM", "KL Sentral → Arau", "train", "ETS EP9238 overnight, arrives 3:53 AM", "B", "Nothing to do"], [5, "≈ 4:15 AM", "Arau → Kuala Perlis jetty", "car", "20–25 min; Grab cars scarce at this hour", "T", "Pre-book a taxi"], [5, "7:30 AM", "Kuala Perlis → Kuah Jetty", "ferry", "About 1 hr 15 min", "T", "Pre-book online (peak season)"], [5, "8:45 AM", "Kuah Jetty → Pantai Cenang", "car", "About 30 min", "D", "Grab app"], [5, "10:00 AM", "Sandy Beach Resort · nights 27 & 28", "stay", "Bag drop 10 AM, check-in from 3 PM", "A", "Booked for 2: change to 3 guests; pay by 21 Dec (free cancellation until 23 Dec)"], [6, "8:45 AM", "Cenang → SkyCab (Oriental Village)", "car", "About 15 min", "D", "Grab app"], [6, "9:00 AM", "SkyCab & Sky Bridge", "cable", "Machinchang summit; be there at opening", "T", "Online, to skip the ticket queue"], [6, "1:15 PM", "Oriental Village → Kilim jetty", "car", "About 40 min", "D", "Grab app"], [6, "2:00 PM", "Kilim Geoforest mangrove boat", "act", "Private boat or kayak", "T", "Book ahead, or at the jetty"], [6, "5:30 PM", "Kilim → Cenang", "car", "", "D", "Grab app"], [7, "8:00 AM", "Cenang → Tanjung Rhu", "car", "Check out first", "D", "Grab app; book the next ride early"], [7, "11:00 AM", "Tanjung Rhu → Kuah Jetty", "car", "", "D", "Grab app"], [7, "1:30 PM", "Kuah → Kuala Perlis", "ferry", "", "T", "Pre-book; confirm a 1:30 PM sailing runs"], [7, "≈ 3:00 PM", "Kuala Perlis → Arau", "car", "20–25 min", "D", "Grab app"], [7, "5:18 PM", "Arau → KL Sentral", "train", "ETS EP9233, arrives 10:25 PM", "B", "Nothing to do"], [7, "≈ 10:40 PM", "KL Sentral → KUL Terminal 1", "train", "KLIA Ekspres, 28 min; last trains around midnight", "D", "Buy at the counter or tap a contactless card"], [7, "≈ 11:15 PM", "KUL T1 airport hotel · night 29", "stay", "Pick one connected to Terminal 1", "T", "Not booked yet"], [8, "6:00 AM", "Airport hotel → T1 check-in", "walk", "Check in by 6:05 AM", "D", "No booking needed"], [8, "9:05 AM", "KUL → Mumbai", "plane", "MH 174, lands 11:55 AM", "B", "Online check-in the day before"]];
+const TRANS=[[1, "9:00 PM", "Mumbai → KUL Terminal 1", "plane", "MH 175", "B", "Nothing to do"], [1, "≈ 9:45 PM", "KUL T1 → KL Sentral", "train", "KLIA Ekspres, 28 min, every 15–20 min", "D", "Buy at the counter or tap a contactless card"], [1, "≈ 10:20 PM", "KL Sentral → Sakura Elite", "car", "6-seater taxi with the bags, about 15 min", "D", "Book in the Grab app on the night"], [1, "≈ 10:45 PM", "Sakura Elite · nights 23 & 24", "stay", "Family Room with window for 3", "B", "Nothing to do"], [2, "9:45 AM", "Sakura Elite → Aquaria KLCC", "car", "About 10 min", "D", "Grab app"], [2, "10:00 AM", "Aquaria KLCC", "act", "Underwater tunnel, touch pool, feeding shows; about 2 hours", "B", "3 free flexible-date tickets: check they are valid on 24 Dec"], [2, "12:15 PM", "Aquaria KLCC → Sunway Lagoon", "car", "About 40 min", "D", "Grab app"], [2, "1:00 PM", "Sunway Lagoon", "act", "Water park and rides, 10 AM–6 PM", "T", "Buy dated tickets online"], [2, "6:00 PM", "Sunway Lagoon → Bukit Bintang (Pavilion)", "metro", "BRT Sunway Line to Setia Jaya → KTM to KL Sentral → MRT Kajang Line to Bukit Bintang; about 1 hr", "D", "Tap a contactless card"], [2, "7:00 PM", "Pavilion KL on Christmas Eve", "act", "Decorations, dinner, Bukit Bintang", "D", "No booking needed"], [2, "9:30 PM", "Pavilion → Sakura Elite", "walk", "Or MRT one stop, Bukit Bintang → Merdeka", "D", "No booking needed"], [3, "7:45 AM", "Sakura Elite: bag storage", "stay", "Check out; leave the bags until about 2 PM", "A", "Ask the hotel to hold the bags"], [3, "8:00 AM", "Sakura Elite → KL Forest Eco Park", "car", "About 10 min", "D", "Grab app"], [3, "8:00 AM", "KL Forest Eco Park canopy walk", "act", "Cool and quiet before 10 AM", "D", "Pay at the entrance"], [3, "9:30 AM", "Eco Park → KLCC", "walk", "15–20 min, or a short taxi ride", "D", "No booking needed"], [3, "10:00 AM", "KLCC Park", "act", "", "D", "No booking needed"], [3, "10:30 AM", "Petronas Skybridge & observation deck", "act", "Then lunch at Suria KLCC", "T", "Timed slot around 10:30 AM, at least a day ahead"], [3, "1:30 PM", "KLCC → Sakura Elite → My Hotel @ Sentral", "car", "Collect the bags on the way; 6-seater", "D", "Grab app"], [3, "≈ 2:30 PM", "My Hotel @ Sentral · night 25", "stay", "Check-in from 3 PM; rest", "A", "Confirm a third bed; ask for early check-in; pay by 19 Dec (free cancellation until 22 Dec)"], [3, "5:00 PM", "KL Sentral → Merdeka 118", "metro", "MRT Kajang Line from Muzium Negara, 2 stops; links into the 118 Mall", "D", "Tap a contactless card"], [3, "5:30 PM", "The View at 118", "act", "Daylight, sunset at about 7:15 PM, then the skyline lights", "T", "Timed 5:30 PM slot online; sunset slots sell out first"], [3, "8:00 PM", "Merdeka → KL Sentral", "metro", "After dinner; walk to the hotel", "D", "Tap a contactless card"], [4, "7:30 AM", "KL Sentral → Awana Bus Terminal", "bus", "Express coach, 1.5–2 hr (or taxi)", "T", "Book seats online ahead"], [4, "9:30 AM", "Awana → SkyWorlds", "cable", "Awana SkyWay", "D", "Buy at the station (or in a combo ticket)"], [4, "10:00 AM", "Genting SkyWorlds", "act", "Theme park, 10 AM–6 PM; use the app for virtual queues", "T", "Online, at least a day ahead"], [4, "6:00 PM", "SkyWorlds → Awana", "cable", "Awana SkyWay down", "D", "Same as above"], [4, "≈ 6:30 PM", "Awana → KL Sentral", "bus", "Return coach", "T", "Book seats online ahead"], [4, "9:30 PM", "My Hotel @ Sentral → KL Sentral", "walk", "Collect bags first; at the gate by 10:30 PM", "D", "No booking needed"], [4, "10:50 PM", "KL Sentral → Arau", "train", "ETS EP9238 overnight, arrives 3:53 AM", "B", "Nothing to do"], [5, "≈ 4:15 AM", "Arau → Kuala Perlis jetty", "car", "20–25 min; Grab cars scarce at this hour", "T", "Pre-book a taxi"], [5, "7:30 AM", "Kuala Perlis → Kuah Jetty", "ferry", "About 1 hr 15 min", "T", "Pre-book online (peak season)"], [5, "8:45 AM", "Kuah Jetty → Pantai Cenang", "car", "About 30 min", "D", "Grab app"], [5, "10:00 AM", "Sandy Beach Resort · nights 27 & 28", "stay", "Bag drop 10 AM, check-in from 3 PM", "A", "Booked for 2: change to 3 guests; pay by 21 Dec (free cancellation until 23 Dec)"], [6, "8:45 AM", "Cenang → SkyCab (Oriental Village)", "car", "About 15 min", "D", "Grab app"], [6, "9:00 AM", "SkyCab & Sky Bridge", "cable", "Machinchang summit; be there at opening", "T", "Online, to skip the ticket queue"], [6, "1:15 PM", "Oriental Village → Kilim jetty", "car", "About 40 min", "D", "Grab app"], [6, "2:00 PM", "Kilim Geoforest mangrove boat", "act", "Private boat or kayak", "T", "Book ahead, or at the jetty"], [6, "5:30 PM", "Kilim → Cenang", "car", "", "D", "Grab app"], [7, "8:00 AM", "Cenang → Tanjung Rhu", "car", "Check out first", "D", "Grab app; book the next ride early"], [7, "11:00 AM", "Tanjung Rhu → Kuah Jetty", "car", "", "D", "Grab app"], [7, "1:30 PM", "Kuah → Kuala Perlis", "ferry", "", "T", "Pre-book; confirm a 1:30 PM sailing runs"], [7, "≈ 3:00 PM", "Kuala Perlis → Arau", "car", "20–25 min", "D", "Grab app"], [7, "5:18 PM", "Arau → KL Sentral", "train", "ETS EP9233, arrives 10:25 PM", "B", "Nothing to do"], [7, "≈ 10:40 PM", "KL Sentral → KUL Terminal 1", "train", "KLIA Ekspres, 28 min; last trains around midnight", "D", "Buy at the counter or tap a contactless card"], [7, "≈ 11:15 PM", "KUL T1 airport hotel · night 29", "stay", "Pick one connected to Terminal 1", "T", "Not booked yet"], [8, "6:00 AM", "Airport hotel → T1 check-in", "walk", "Check in by 6:05 AM", "D", "No booking needed"], [8, "9:05 AM", "KUL → Mumbai", "plane", "MH 174, lands 11:55 AM", "B", "Online check-in the day before"]];
 const MCOL={plane:'#7a4fd0',train:'#d6202f',metro:'#0a9a7a',bus:'#2b6cd4',car:'var(--ink)',ferry:'#f5b400',cable:'#ff7a00',walk:'var(--mute)'};
 const MNAME={plane:'Flight',train:'Train',metro:'Metro',bus:'Coach',car:'Taxi',ferry:'Ferry',cable:'Cable car',walk:'Walk'};
 (function(){const tb=$('tbody'),SN={B:'Booked',A:'Action needed',T:'To book',D:'On the day'},cnt={B:0,A:0,T:0,D:0};let last=0;
@@ -498,6 +500,7 @@ function finishLeg(l){
  if(l.row>=0)hiRow(l.row);
 }
 function tick(now){
+ MUS.sync(playing);
  const dt=Math.min(64,now-(last||now))*speed;last=now;
  if(playing&&phase!=='idle'){
   const l=L[i];
@@ -566,7 +569,7 @@ $('zin').onclick=()=>{userMove();zoomAt(.6,...zc())};$('zout').onclick=()=>{user
 $('follow').onclick=()=>{follow=!follow;$('follow').textContent='Auto camera: '+(follow?'on':'off');if(follow&&phase!=='idle'){camFrom=vb.slice();t=Math.min(t,0)}};
 
 // ---------- album ----------
-const KEYS=['d1-klia-arrival', 'd1-sakura-elite', 'd2-frim-skywalk', 'd2-sunway-lagoon', 'd2-pavilion-christmas', 'd3-kl-forest-eco-park', 'd3-petronas-klcc', 'd3-my-hotel-sentral', 'd3-merdeka-118', 'd4-genting-skyworlds', 'd4-ets-overnight', 'd5-arau', 'd5-ferry-to-langkawi', 'd5-kuah-jetty', 'd5-pantai-cenang', 'd6-skycab-sky-bridge', 'd6-kilim-geoforest', 'd7-tanjung-rhu', 'd7-return-journey', 'd7-klia-hotel', 'd8-departure'];
+const KEYS=['d1-klia-arrival', 'd1-sakura-elite', 'd2-aquaria-klcc', 'd2-sunway-lagoon', 'd2-pavilion-christmas', 'd3-kl-forest-eco-park', 'd3-petronas-klcc', 'd3-my-hotel-sentral', 'd3-merdeka-118', 'd4-genting-skyworlds', 'd4-ets-overnight', 'd5-arau', 'd5-ferry-to-langkawi', 'd5-kuah-jetty', 'd5-pantai-cenang', 'd6-skycab-sky-bridge', 'd6-kilim-geoforest', 'd7-tanjung-rhu', 'd7-return-journey', 'd7-klia-hotel', 'd8-departure'];
 const PREV={
  0:[['Terminal_1_of_Kuala_Lumpur_International_Airport,_January_2023.jpg','No Swan So Fine']],
  3:[['Sunway_Lagoon.jpg','Calvin Teo'],['Sunway_Lagoon_in_Malaysia!.jpg','Qasim A. Rasool']],
@@ -581,7 +584,7 @@ const PREV={
  16:[['Langkawi_Mangrove_Forest.jpg','Leonardo0511'],['Kilim_geoforest_park,_langkawi.jpg','Garysawjuntiek']],
  17:[['Tanjung_Rhu_Beach.jpg','Tim Parkinson (Flickr)']],
  1:[['Kuala_Lumpur,_Malaysia_-_Bukit_Bintang_-_panoramio.jpg','khalzuri']],
- 2:[['FRIM_canopy.JPG','Mikenorton'],['FRIM_Canopy_Walk.JPG','Melancholia i']],
+ 2:[['Underwater_tunnel_in_Aquaria_KLCC.jpg','Phalinn Ooi'],['Inside_Aquaria_KLCC.jpg','Phalinn Ooi']],
  4:[['Pavilion_KL_outview_2_(211030).jpg','*angys*'],['Pavilion_KL_Interior_1.jpg','PulauKakatua19']],
  7:[['Kuala_Lumpur_Sentral_Station_(KL_Sentral).jpg','Ombrewan']],
  11:[['Arau_KTM_Platforms_20231224_150341.jpg','Wiki Farazi'],['Arau_Train_Station_Perlis.jpg','Khairil Yusof']],
@@ -656,6 +659,70 @@ for(const k in SE){if(k in rowOf){SE[k].c.style.cursor='pointer';SE[k].c.addEven
 buildStrip();
 fetch('photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==='object'){MINE=j;buildStrip();stripTo(curDay);showDay(curDay)}}).catch(()=>{});
 
+// ---- music: an original tropical-ambient loop made with Web Audio (no audio files). Plays while the animation plays.
+const MUS=(()=>{
+ const BPM=92,ST=60/BPM/2; // one step = an eighth note
+ const mf=m=>440*Math.pow(2,(m-69)/12);
+ const CH=[ // F, Dm, Bb, C (one bar = 8 steps each)
+  {pad:[57,60,65],bass:41,tones:[69,72,77,81,84]},
+  {pad:[57,62,65],bass:38,tones:[69,74,77,81,86]},
+  {pad:[58,62,65],bass:46,tones:[74,77,86]},
+  {pad:[55,60,64],bass:48,tones:[72,79,84]}];
+ const SC=[69,72,74,77,79,81,84,86];
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const near=(m,set)=>set.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);
+ // four two-bar phrases, arranged A B A C
+ const PH=[0,1,2,3].map(()=>{let k=3;const out=[];for(let s=0;s<16;s++){const strong=s%4===0;
+  if(strong||rnd()<.42){k=Math.max(0,Math.min(SC.length-1,k+Math.round((rnd()-.5)*3.2)));out.push(SC[k])}else out.push(0)}return out});
+ const ORDER=[0,1,0,2,0,1,0,3];
+ let ctx=null,master,fx,dly,noise,on=true,run=false,next=0,step=0,timer=0,stopT=0;
+ try{on=localStorage.getItem('tripMusic')!=='off'}catch(e){}
+ function init(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();master=ctx.createGain();master.gain.value=0;
+  const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
+  // reverb from decaying noise
+  const len=ctx.sampleRate*2.4,ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let n=0;n<len;n++)d[n]=(Math.random()*2-1)*Math.pow(1-n/len,3)}
+  const rev=ctx.createConvolver();rev.buffer=ir;fx=ctx.createGain();fx.gain.value=.35;fx.connect(rev);rev.connect(master);
+  dly=ctx.createDelay(2);dly.delayTime.value=ST*3;const fb=ctx.createGain();fb.gain.value=.28;const dg=ctx.createGain();dg.gain.value=.22;
+  dly.connect(fb);fb.connect(dly);dly.connect(dg);dg.connect(master);
+  noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const nd=noise.getChannelData(0);for(let n=0;n<nd.length;n++)nd[n]=Math.random()*2-1;
+  return true}
+ function out(node,dry,wet,echo){const g=ctx.createGain();g.gain.value=dry;node.connect(g);g.connect(master);if(wet){const w=ctx.createGain();w.gain.value=wet;node.connect(w);w.connect(fx)}if(echo){const e=ctx.createGain();e.gain.value=echo;node.connect(e);e.connect(dly)}}
+ function env(g,t,a,peak,d){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+ function marimba(m,t,v){const f=mf(m),g=ctx.createGain();env(g,t,.005,.16*v,.9);
+  const o1=ctx.createOscillator();o1.frequency.value=f;o1.connect(g);
+  const g2=ctx.createGain();env(g2,t,.003,.05*v,.09);const o2=ctx.createOscillator();o2.frequency.value=f*4;o2.connect(g2);g2.connect(g);
+  out(g,1,.5,.6);[o1,o2].forEach(o=>{o.start(t);o.stop(t+1.1)})}
+ function pad(ms,t,dur){const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.7);g.gain.setValueAtTime(.045,t+dur-.2);g.gain.linearRampToValueAtTime(0,t+dur+.9);
+  lp.connect(g);out(g,1,.7,0);
+  ms.forEach(m=>[-5,5].forEach(dt=>{const o=ctx.createOscillator();o.type='triangle';o.frequency.value=mf(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+dur+1)}))}
+ function bass(m,t){const g=ctx.createGain();env(g,t,.02,.2,.55);const o=ctx.createOscillator();o.frequency.value=mf(m);o.connect(g);
+  const g2=ctx.createGain();env(g2,t,.02,.05,.3);const o2=ctx.createOscillator();o2.type='triangle';o2.frequency.value=mf(m+12);o2.connect(g2);g2.connect(g);
+  out(g,1,.1,0);[o,o2].forEach(x=>{x.start(t);x.stop(t+.8)})}
+ function shaker(t,v){const s=ctx.createBufferSource();s.buffer=noise;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;
+  const g=ctx.createGain();env(g,t,.004,v,.05);s.connect(hp);hp.connect(g);out(g,1,.15,0);s.start(t,Math.random()*.8);s.stop(t+.08)}
+ function play(st,t){const bar=Math.floor(st/8)%32,s=st%8,c=CH[bar%4];
+  if(s===0)pad(c.pad,t,ST*8);
+  if(s===0||s===5)bass(c.bass,t);
+  if(bar>=4)shaker(t,s%2?.03:.015);
+  if(bar>=8){const ph=PH[ORDER[Math.floor((bar-8)/2)%8]],m=ph[(bar%2)*8+s];
+   if(m)marimba(s%4===0?near(m,c.tones):m,t,s%2?.75:1)}}
+ function sched(){if(!run)return;while(next<ctx.currentTime+.15){play(step,next);step++;next+=ST}}
+ function start(){if(!ctx&&!init())return;clearTimeout(stopT);run=true;ctx.resume();const t=ctx.currentTime;
+  master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(.55,t+1.2);
+  next=Math.max(next,t+.05);clearInterval(timer);timer=setInterval(sched,25);sched()}
+ function stop(){run=false;clearInterval(timer);if(!ctx)return;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);
+  master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6);stopT=setTimeout(()=>{if(!run){ctx.suspend();next=0}},800)}
+ function unlock(){if(!ctx&&!init())return;ctx.resume().then(()=>{if(!run)ctx.suspend()})}
+ ['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,unlock,{once:true,capture:true}));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)stop()});
+ return{sync(p){const want=p&&on&&!document.hidden;if(want&&!run)start();else if(!want&&run)stop()},
+  toggle(){on=!on;try{localStorage.setItem('tripMusic',on?'on':'off')}catch(e){}return on},get on(){return on}}})();
+$('music').textContent='Music: '+(MUS.on?'on':'off');
+$('music').onclick=()=>{$('music').textContent='Music: '+(MUS.toggle()?'on':'off')};
 showDay(1);setScope('all');setVB(fullView());dist();requestAnimationFrame(tick);
 }
 </script>

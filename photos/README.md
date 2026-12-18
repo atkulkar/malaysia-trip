@@ -14,7 +14,7 @@ Your photos appear first in each album, before the preview photos. Photos sort b
 | --- | --- |
 | `d1-klia-arrival` | Day 1: Arrive KUL Terminal 1 (MH 175) |
 | `d1-sakura-elite` | Day 1: Stay: Sakura Elite, Jalan Pudu |
-| `d2-frim-skywalk` | Day 2: FRIM Forest Skywalk, Kepong |
+| `d2-aquaria-klcc` | Day 2: Aquaria KLCC |
 | `d2-sunway-lagoon` | Day 2: Sunway Lagoon |
 | `d2-pavilion-christmas` | Day 2: Pavilion KL on Christmas Eve |
 | `d3-my-hotel-sentral` | Day 3: Stay: My Hotel @ Sentral, Brickfields |
